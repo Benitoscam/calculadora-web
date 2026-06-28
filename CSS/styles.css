@@ -31,23 +31,30 @@ body {
   background: #f8f9fa;
 }
 .botones {
-  display: flex;
-  flex-direction: column;
+  /*display: flex;
+  flex-direction: column;   Se usara grid para mejor distribución de botones
+  gap: 10px;*/
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(5, auto);
   gap: 10px;
 }
-.fila {
-  display: flex;
+/*.fila {
+  display: flex;      Ya no se usa la clase fila
   gap: 10px;
-}
+}*/
 .btn {
-  flex: 1;
-  height: 60px;
+  /*flex: 1;        No es compatible con grid
+  height: 60px;*/
+  width: 100%;
+  height: 100%;
   font-size: 1.3rem;
   border: none;
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s;
   font-weight: bold;
+  padding: 20px;
 }
 .btn.numero {
   background: #f0f0f0;
@@ -75,8 +82,17 @@ body {
 .btn.igual {
   background: #48bb78;
   color: white;
-  flex: 2;
+  /*flex: 2;        No es compatible con el grid*/
+  grid-row: span 2;
+}
+.btn.operacion.igual:hover {
+  background-color: rgb(57, 174, 105);
+  transform: scale(1.02);
 }
 .cero {
-  flex: 2;
+  /*flex: 2;        No es compatible con el grid*/
+  grid-column: span 2;
+}
+.btn.operacion.mas {
+  grid-row: span 2;
 }
