@@ -15,6 +15,7 @@ function agregarCaracter(caracter) {
     expresion = caracter;
     resultadoMostrado = false;
   } else {
+    if (resultadoMostrado) resultadoMostrado = false; // Fix para poder encadenar operaciones de forma correcta
     expresion += caracter;
   }
   actualizarPantalla();
